@@ -31,6 +31,7 @@ include 'koneksi.php';
             <th>ID</th>
             <th>Username</th>
             <th>Role</th>
+            <th>aksi</th>
         </tr>
          <?php
          $query = "SELECT * FROM users";
@@ -41,7 +42,11 @@ include 'koneksi.php';
             <td> <?php echo $baris['id_user'];?></td>
             <td> <?php echo $baris['username'];?></td>
             <td> <?php echo $baris['role'];?></td>
-         </tr>
+            <td>
+                <a href="hapus.php?id_user=<?php echo $baris['id_user'];?>"
+                    onclick="return confirm('yakin ingin menghapus data ini?')">hapus</a>
+</td>
+        </tr>
          <?php
          }
          ?>
